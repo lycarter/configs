@@ -25,4 +25,7 @@ if [ -d "$HOME/.cabal/bin" ] ; then
     PATH="$HOME/.cabal/bin:$PATH"
 fi
 
+PATH="/Applications/Visual Studio Code.app/Contents/Resources/app/bin":$PATH
 PATH=~/Library/Python/3.6/bin:$PATH
+PATH=/opt/homebrew/bin:$PATH
+PATH="$HOME/.local/bin:$PATH"

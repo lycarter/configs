@@ -1,6 +1,7 @@
 [user]
 	name = Landon Carter
-	# email =
+	signingkey = 84CDCCEA1F3E14E7400C2A8C9E6E79C6C98319FE
+	email = lcarter1239@gmail.com
 	# signingkey = 
 [core]
 	editor = vim
@@ -20,3 +21,14 @@
   dump = cat-file -p
 [commit]
 	gpgsign = true
+[filter "lfs"]
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+
+# # This next lines include Netlify's Git Credential Helper configuration in your Git configuration.
+# [include]
+#   path = /Users/lcarter/Library/Preferences/netlify/helper/git-config
+# [init]
+# 	defaultBranch = develop
