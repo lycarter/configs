@@ -2,7 +2,6 @@
 	name = Landon Carter
 	signingkey = 84CDCCEA1F3E14E7400C2A8C9E6E79C6C98319FE
 	email = lcarter1239@gmail.com
-	# signingkey = 
 [core]
 	editor = vim
 [push]
@@ -27,8 +26,8 @@
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
 
-# # This next lines include Netlify's Git Credential Helper configuration in your Git configuration.
-# [include]
-#   path = /Users/lcarter/Library/Preferences/netlify/helper/git-config
+# Netlify's Git Credential Helper. Git ignores this where the file doesn't exist.
+[include]
+	path = ~/.config/netlify/helper/git-config
 # [init]
 # 	defaultBranch = develop

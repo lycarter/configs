@@ -99,14 +99,20 @@ if [ -f ~/.git-completion.bash ]; then
   . ~/.git-completion.bash
 fi
 
-export GOPATH=/Volumes/git/go
-export GOROOT=/usr/local/opt/go/libexec
-export PATH=$PATH:$GOPATH/bin
-export PATH=$PATH:$GOROOT/bin
-
-# Uncomment for ruby support
-# export PATH="$HOME/.rbenv/bin:$PATH"
-# eval "$(rbenv init -)"
+case "$(uname -s)" in
+  Darwin)
+    export GOPATH=/Volumes/git/go
+    export GOROOT=/usr/local/opt/go/libexec
+    export PATH=$PATH:$GOPATH/bin
+    export PATH=$PATH:$GOROOT/bin
+    ;;
+  Linux)
+    export PATH=$PATH:/usr/local/go/bin
+    # Ruby support
+    export PATH="$HOME/.rbenv/bin:$PATH"
+    command -v rbenv >/dev/null && eval "$(rbenv init -)"
+    ;;
+esac
 
 export GPG_TTY=$(tty)
 
@@ -117,5 +123,11 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
-# # The next line updates PATH for Netlify's Git Credential Helper.
-# test -f '/Users/lcarter/Library/Preferences/netlify/helper/path.bash.inc' && source '/Users/lcarter/Library/Preferences/netlify/helper/path.bash.inc'
+# Netlify's Git Credential Helper (Linux install location)
+[ -f "$HOME/.config/netlify/helper/path.bash.inc" ] && source "$HOME/.config/netlify/helper/path.bash.inc"
+
+export PATH="$PATH:$HOME/.local/bin"
+
+if [ -f "$HOME/.cargo/env" ]; then
+  . "$HOME/.cargo/env"
+fi

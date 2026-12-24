@@ -25,7 +25,16 @@ if [ -d "$HOME/.cabal/bin" ] ; then
     PATH="$HOME/.cabal/bin:$PATH"
 fi
 
-PATH="/Applications/Visual Studio Code.app/Contents/Resources/app/bin":$PATH
-PATH=~/Library/Python/3.6/bin:$PATH
-PATH=/opt/homebrew/bin:$PATH
+if [ "$(uname -s)" = Darwin ]; then
+    PATH="/Applications/Visual Studio Code.app/Contents/Resources/app/bin":$PATH
+    PATH=~/Library/Python/3.6/bin:$PATH
+    PATH=/opt/homebrew/bin:$PATH
+fi
 PATH="$HOME/.local/bin:$PATH"
+
+if [ -f "$HOME/.cargo/env" ]; then
+    . "$HOME/.cargo/env"
+fi
+
+# Turn off T3 Code telemetry
+export T3CODE_TELEMETRY_ENABLED=false
